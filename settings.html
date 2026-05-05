@@ -2,184 +2,329 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>AI Translator - Settings</title>
+  <title>AI Translator — Settings</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #f0f0f8;
-      color: #222;
+      background: #f5f6fa;
+      color: #1e1e2e;
+      min-height: 100vh;
       padding: 32px 16px;
     }
+
     .container {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
-      background: white;
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
     }
-    h1 {
-      font-size: 20px;
-      color: #1a1a2e;
-      margin-bottom: 24px;
+
+    /* PAGE HEADER */
+    .page-header {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 14px;
+      margin-bottom: 28px;
     }
-    .section { margin-bottom: 22px; }
-    .section-title {
-      font-size: 13px;
+    .page-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #6c63ff, #a78bfa);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .page-header h1 { font-size: 20px; font-weight: 700; color: #1e1e2e; }
+    .page-header p { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+    /* CARD */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .card-title {
+      font-size: 11px;
       font-weight: 700;
-      color: #555;
+      color: #6c63ff;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
     }
-    .provider-cards {
+
+    /* PROVIDER GRID */
+    .provider-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .provider-card {
-      border: 2px solid #e0e0e8;
-      border-radius: 10px;
-      padding: 14px 8px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 12px;
       text-align: center;
       cursor: pointer;
       transition: all 0.18s;
       user-select: none;
+      position: relative;
+      background: #fafafa;
     }
+    .provider-card:hover { border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.04); }
     .provider-card.selected {
       border-color: #6c63ff;
-      background: #f0eeff;
+      background: rgba(108,99,255,0.1);
+    }
+    .provider-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 11px;
+      color: #6c63ff;
+      font-weight: 700;
     }
     .provider-card input { display: none; }
-    .provider-icon { font-size: 26px; }
-    .provider-name { font-size: 12px; font-weight: 700; margin-top: 6px; color: #444; }
+    .provider-icon { display: flex; justify-content: center; align-items: center; height: 40px; }
+    .provider-name { font-size: 13px; font-weight: 700; margin-top: 7px; color: #1e1e2e; }
+    .provider-tag {
+      font-size: 10px;
+      margin-top: 3px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .provider-tag.free { color: #10b981; }
+
+    /* KEY INPUT */
     .key-group { display: none; }
     .key-group.active { display: block; }
-    label.field-label {
-      display: block;
-      font-size: 13px;
+
+    .field-label {
+      font-size: 12px;
       font-weight: 600;
-      color: #333;
-      margin-bottom: 6px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      display: block;
     }
-    .input-wrap {
-      position: relative;
-    }
-    input[type="password"], input[type="text"] {
+    .input-wrap { position: relative; }
+    .input-wrap input {
       width: 100%;
-      padding: 10px 40px 10px 12px;
-      border: 1px solid #d8d8e8;
-      border-radius: 8px;
-      font-size: 14px;
-      color: #222;
-      transition: border-color 0.2s;
-      font-family: monospace;
+      padding: 11px 42px 11px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #1e1e2e;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      transition: border-color 0.18s;
     }
-    input:focus { outline: none; border-color: #6c63ff; }
+    .input-wrap input:focus { outline: none; border-color: #6c63ff; background: #fff; }
+    .input-wrap input::placeholder { color: #94a3b8; font-family: -apple-system, sans-serif; }
     .toggle-eye {
       position: absolute;
-      right: 10px;
+      right: 12px;
       top: 50%;
       transform: translateY(-50%);
-      cursor: pointer;
-      font-size: 16px;
-      color: #888;
       background: none;
       border: none;
+      cursor: pointer;
+      font-size: 15px;
+      color: #334155;
       padding: 0;
+      transition: color 0.15s;
     }
-    .hint { font-size: 12px; color: #999; margin-top: 5px; }
+    .toggle-eye:hover { color: #64748b; }
+    .field-hint {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+    .field-hint a { color: #6c63ff; text-decoration: none; }
+    .field-hint a:hover { text-decoration: underline; }
+
+    /* ACTIONS */
     .actions { display: flex; gap: 10px; margin-top: 4px; }
     .btn {
-      padding: 10px 22px;
+      padding: 11px 22px;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      transition: opacity 0.15s;
+      transition: all 0.18s;
     }
-    .btn:hover { opacity: 0.82; }
-    .btn-primary { background: #6c63ff; color: white; }
-    .btn-outline { background: white; color: #6c63ff; border: 2px solid #6c63ff; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #6c63ff, #5b52e8);
+      color: white;
+      box-shadow: 0 4px 14px rgba(108,99,255,0.3);
+      flex: 1;
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(108,99,255,0.45); }
+    .btn-outline {
+      background: white;
+      color: #6c63ff;
+      border: 1.5px solid rgba(108,99,255,0.4);
+    }
+    .btn-outline:hover:not(:disabled) { background: rgba(108,99,255,0.06); }
+
+    /* ALERT */
     .alert {
       margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
       font-size: 13px;
       display: none;
+      line-height: 1.5;
     }
-    .alert-ok { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
-    .alert-err { background: #fdecea; color: #c62828; border: 1px solid #ef9a9a; }
+    .alert-ok {
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.25);
+      color: #10b981;
+    }
+    .alert-err {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: #f87171;
+    }
+
+    /* INFO CARD */
+    .info-card {
+      background: #ede9ff;
+      border: 1px solid rgba(108,99,255,0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .info-card p { font-size: 12px; color: #4c4580; line-height: 1.6; }
+    .info-card strong { color: #6c63ff; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>⚙️ AI Translator — Settings</h1>
+    <div class="page-header">
+      <div class="page-logo">🌐</div>
+      <div>
+        <h1>AI Translator</h1>
+        <p>Konfigurasi provider dan API key</p>
+      </div>
+    </div>
 
-    <div class="section">
-      <div class="section-title">Provider AI</div>
-      <div class="provider-cards">
+    <div class="info-card">
+      <p>API key disimpan <strong>lokal di browser kamu</strong> dan tidak pernah dikirim ke server manapun selain provider AI yang dipilih.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Provider AI</div>
+      <div class="provider-grid">
+        <label class="provider-card" id="card-groq">
+          <input type="radio" name="provider" value="groq">
+          <div class="provider-icon">
+            <!-- Groq logo -->
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="38" height="38" rx="10" fill="#F55036"/>
+              <path d="M19 9C13.477 9 9 13.477 9 19C9 24.523 13.477 29 19 29C24.523 29 29 24.523 29 19V17.5H19.8V20.5H25.8C25.1 23.3 22.3 25.3 19 25.3C15.1 25.3 12 22.2 12 18.3C12 14.4 15.1 11.3 19 11.3C20.8 11.3 22.4 12 23.6 13.1L25.8 10.9C24 9.7 21.6 9 19 9Z" fill="white"/>
+            </svg>
+          </div>
+          <div class="provider-name">Groq</div>
+          <div class="provider-tag free">Gratis · LLaMA 3.3</div>
+        </label>
         <label class="provider-card" id="card-claude">
           <input type="radio" name="provider" value="claude">
-          <div class="provider-icon">🤖</div>
+          <div class="provider-icon">
+            <!-- Claude / Anthropic logo -->
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="38" height="38" rx="10" fill="#CC785C"/>
+              <path d="M22.8 27H25.5L19.5 11L13.5 27H16.2L19.5 18.2L22.8 27Z" fill="white"/>
+              <path d="M15.2 22.5H23.8" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div class="provider-name">Claude</div>
+          <div class="provider-tag">Berbayar · Haiku</div>
         </label>
         <label class="provider-card" id="card-openai">
           <input type="radio" name="provider" value="openai">
-          <div class="provider-icon">🟢</div>
+          <div class="provider-icon">
+            <!-- OpenAI logo -->
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="38" height="38" rx="10" fill="#0D0D0D"/>
+              <path d="M28.3 15.7C28.8 14.2 28.6 12.5 27.7 11.2C26.3 9.1 23.8 8.1 21.4 8.7C20.3 7.6 18.8 7 17.2 7C14.7 7 12.5 8.6 11.7 11C10.2 11.4 8.9 12.4 8.1 13.7C6.7 15.8 6.9 18.6 8.5 20.4C8 21.9 8.2 23.6 9.1 24.9C10.5 27 13 28 15.4 27.4C16.5 28.5 18 29 19.6 29C22.1 29 24.3 27.4 25.1 25C26.6 24.6 27.9 23.6 28.7 22.3C30.1 20.1 29.9 17.4 28.3 15.7ZM19.6 27.5C18.5 27.5 17.4 27.1 16.6 26.4C16.6 26.4 16.7 26.3 16.7 26.3L21.5 23.5C21.7 23.4 21.9 23.2 21.9 22.9V16.8L23.9 18V23C23.9 25.5 21.9 27.5 19.6 27.5ZM9.6 22.8C9 21.9 8.8 20.7 9.1 19.7L9.2 19.7L14 22.5C14.2 22.6 14.5 22.6 14.7 22.5L20.5 19.2V17L14.8 20.2L9.6 17.2C9.6 17.2 9.6 17.1 9.6 17.1C9.1 15.5 9.7 13.8 11 12.8L15.8 15.5V21C15.8 21.3 16 21.5 16.2 21.6L22 18.3V16L16.2 12.7C16.2 12.7 16.2 12.6 16.3 12.6C17.8 11.9 19.5 11.9 21 12.6L25.8 15.4C25.8 15.4 25.8 15.5 25.8 15.5C27.1 17.1 27.1 19.3 25.9 20.9L21.1 18.1V12.8L16.3 10C16.3 10 16.3 9.9 16.4 9.9C18 9.1 19.9 9.3 21.4 10.3L26.2 13.1C27.7 14.3 28.3 16.3 27.6 18L22.8 15.2V20.4L27.2 23C27.2 23 27.2 23.1 27.1 23.1C26.8 24.1 26.1 24.9 25.2 25.4L20.4 22.6V17.4L15.6 20.2C15.4 20.3 15.2 20.5 15.2 20.8V26.3C15.2 26.3 15.1 26.3 15.1 26.3C13 25.8 11.5 24.5 10.7 22.8C10.3 22 10.1 21.1 10.2 20.2L14.5 22.7V17L10.2 14.3C10.2 14.3 10.1 14.2 10.2 14.2C10.8 13 11.7 12.1 12.9 11.6L17.7 14.4V19.6L23 16.6L18.2 13.8C18.2 13.8 18.2 13.7 18.3 13.7C19.8 13.1 21.5 13.2 23 14L26.5 16C27.5 16.6 28.2 17.6 28.3 18.8C28.4 19.9 28 21 27.2 21.8L22.4 19V14L17.6 16.8V22C17.6 22.3 17.8 22.5 18 22.6L22.8 19.8C22.8 19.8 22.9 19.8 22.9 19.9C22.7 21.6 21.4 23 19.7 23.4L15.3 20.8V15.5L10.9 18C10.9 18 10.8 18 10.8 17.9C10.4 16.3 10.8 14.6 11.8 13.3L16.6 16.1V21.3L21 18.8C21.2 18.7 21.4 18.5 21.4 18.2V12.1L17 9.5C16.6 9.2 16.2 9.1 15.8 9.1C14.5 9.1 13.2 9.7 12.4 10.7L9.6 22.8Z" fill="white" opacity="0"/>
+              <!-- Simplified OpenAI swirl -->
+              <circle cx="19" cy="19" r="9" stroke="white" stroke-width="1.8" fill="none"/>
+              <path d="M19 10C23.4 10 27 13.6 27 18" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M27 20C26.5 23.8 23.2 27 19 27C14.6 27 11 23.4 11 19" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M11 17C11.5 13.2 14.8 10 19 10" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+            </svg>
+          </div>
           <div class="provider-name">OpenAI</div>
+          <div class="provider-tag">Berbayar · GPT-4o mini</div>
         </label>
         <label class="provider-card" id="card-gemini">
           <input type="radio" name="provider" value="gemini">
-          <div class="provider-icon">💎</div>
+          <div class="provider-icon">
+            <!-- Gemini / Google logo -->
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="38" height="38" rx="10" fill="#EEF3FF"/>
+              <!-- Gemini 4-pointed star -->
+              <path d="M19 7C19 7 20.5 14.5 26 19C20.5 19 20.5 19 19 31C19 31 17.5 19 12 19C17.5 19 17.5 19 19 7Z" fill="url(#geminiGrad)"/>
+              <defs>
+                <linearGradient id="geminiGrad" x1="12" y1="7" x2="26" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4285F4"/>
+                  <stop offset="50%" stop-color="#5B6CF9"/>
+                  <stop offset="100%" stop-color="#A142F4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
           <div class="provider-name">Gemini</div>
-        </label>
-        <label class="provider-card" id="card-groq">
-          <input type="radio" name="provider" value="groq">
-          <div class="provider-icon">⚡</div>
-          <div class="provider-name">Groq <span style="color:#27ae60;font-size:10px;">(GRATIS)</span></div>
+          <div class="provider-tag">Gratis* · 2.0 Flash</div>
         </label>
       </div>
     </div>
 
-    <div class="section">
-      <div class="key-group" id="key-claude">
-        <label class="field-label">Claude API Key</label>
-        <div class="input-wrap">
-          <input type="password" id="claudeKey" placeholder="sk-ant-api03-...">
-          <button class="toggle-eye" data-target="claudeKey">👁</button>
-        </div>
-        <p class="hint">Dapatkan di console.anthropic.com — Model: claude-haiku-4-5</p>
-      </div>
-      <div class="key-group" id="key-openai">
-        <label class="field-label">OpenAI API Key</label>
-        <div class="input-wrap">
-          <input type="password" id="openaiKey" placeholder="sk-...">
-          <button class="toggle-eye" data-target="openaiKey">👁</button>
-        </div>
-        <p class="hint">Dapatkan di platform.openai.com — Model: gpt-4o-mini</p>
-      </div>
-      <div class="key-group" id="key-gemini">
-        <label class="field-label">Gemini API Key</label>
-        <div class="input-wrap">
-          <input type="password" id="geminiKey" placeholder="AIza...">
-          <button class="toggle-eye" data-target="geminiKey">👁</button>
-        </div>
-        <p class="hint">Dapatkan di aistudio.google.com — Model: gemini-2.0-flash</p>
-      </div>
+    <div class="card">
+      <div class="card-title">API Key</div>
+
       <div class="key-group" id="key-groq">
         <label class="field-label">Groq API Key</label>
         <div class="input-wrap">
           <input type="password" id="groqKey" placeholder="gsk_...">
           <button class="toggle-eye" data-target="groqKey">👁</button>
         </div>
-        <p class="hint">Gratis di console.groq.com — Model: llama-3.3-70b-versatile</p>
+        <p class="field-hint">Daftar gratis di <a href="https://console.groq.com" target="_blank">console.groq.com</a> → API Keys → Create</p>
+      </div>
+
+      <div class="key-group" id="key-claude">
+        <label class="field-label">Claude API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="claudeKey" placeholder="sk-ant-...">
+          <button class="toggle-eye" data-target="claudeKey">👁</button>
+        </div>
+        <p class="field-hint">Dapatkan di <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> — perlu top-up min. $5</p>
+      </div>
+
+      <div class="key-group" id="key-openai">
+        <label class="field-label">OpenAI API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="openaiKey" placeholder="sk-...">
+          <button class="toggle-eye" data-target="openaiKey">👁</button>
+        </div>
+        <p class="field-hint">Dapatkan di <a href="https://platform.openai.com" target="_blank">platform.openai.com</a> — perlu top-up min. $5</p>
+      </div>
+
+      <div class="key-group" id="key-gemini">
+        <label class="field-label">Gemini API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="geminiKey" placeholder="AIza...">
+          <button class="toggle-eye" data-target="geminiKey">👁</button>
+        </div>
+        <p class="field-hint">Dapatkan di <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a> — free tier terbatas per region</p>
       </div>
     </div>
 

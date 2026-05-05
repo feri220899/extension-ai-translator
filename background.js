@@ -1,3 +1,32 @@
+// Setup context menu saat extension pertama dipasang
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.create({
+    id: 'translate-selection',
+    title: 'Terjemahkan: "%s"',
+    contexts: ['selection']
+  });
+});
+
+// Handle klik kanan → terjemahkan seleksi
+chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+  if (info.menuItemId !== 'translate-selection' || !info.selectionText) return;
+  const text = info.selectionText.trim();
+  if (!text) return;
+
+  try {
+    const settings = await chrome.storage.local.get(['provider', 'claudeKey', 'openaiKey', 'geminiKey', 'groqKey']);
+    const translations = await handleTranslation([text], settings);
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+    await chrome.tabs.sendMessage(tab.id, {
+      type: 'replace_selection',
+      original: text,
+      translated: translations[0] || text
+    });
+  } catch (err) {
+    console.error('Translate selection error:', err.message);
+  }
+});
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'translate') {
     (async () => {
