@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Translator - Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f0f8;
+      color: #222;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 20px;
+      color: #1a1a2e;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section { margin-bottom: 22px; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .provider-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .provider-card {
+      border: 2px solid #e0e0e8;
+      border-radius: 10px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
+    }
+    .provider-card.selected {
+      border-color: #6c63ff;
+      background: #f0eeff;
+    }
+    .provider-card input { display: none; }
+    .provider-icon { font-size: 26px; }
+    .provider-name { font-size: 12px; font-weight: 700; margin-top: 6px; color: #444; }
+    .key-group { display: none; }
+    .key-group.active { display: block; }
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 10px 40px 10px 12px;
+      border: 1px solid #d8d8e8;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #222;
+      transition: border-color 0.2s;
+      font-family: monospace;
+    }
+    input:focus { outline: none; border-color: #6c63ff; }
+    .toggle-eye {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 16px;
+      color: #888;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .hint { font-size: 12px; color: #999; margin-top: 5px; }
+    .actions { display: flex; gap: 10px; margin-top: 4px; }
+    .btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.82; }
+    .btn-primary { background: #6c63ff; color: white; }
+    .btn-outline { background: white; color: #6c63ff; border: 2px solid #6c63ff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .alert {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .alert-ok { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .alert-err { background: #fdecea; color: #c62828; border: 1px solid #ef9a9a; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ AI Translator — Settings</h1>
+
+    <div class="section">
+      <div class="section-title">Provider AI</div>
+      <div class="provider-cards">
+        <label class="provider-card" id="card-claude">
+          <input type="radio" name="provider" value="claude">
+          <div class="provider-icon">🤖</div>
+          <div class="provider-name">Claude</div>
+        </label>
+        <label class="provider-card" id="card-openai">
+          <input type="radio" name="provider" value="openai">
+          <div class="provider-icon">🟢</div>
+          <div class="provider-name">OpenAI</div>
+        </label>
+        <label class="provider-card" id="card-gemini">
+          <input type="radio" name="provider" value="gemini">
+          <div class="provider-icon">💎</div>
+          <div class="provider-name">Gemini</div>
+        </label>
+        <label class="provider-card" id="card-groq">
+          <input type="radio" name="provider" value="groq">
+          <div class="provider-icon">⚡</div>
+          <div class="provider-name">Groq <span style="color:#27ae60;font-size:10px;">(GRATIS)</span></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="key-group" id="key-claude">
+        <label class="field-label">Claude API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="claudeKey" placeholder="sk-ant-api03-...">
+          <button class="toggle-eye" data-target="claudeKey">👁</button>
+        </div>
+        <p class="hint">Dapatkan di console.anthropic.com — Model: claude-haiku-4-5</p>
+      </div>
+      <div class="key-group" id="key-openai">
+        <label class="field-label">OpenAI API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="openaiKey" placeholder="sk-...">
+          <button class="toggle-eye" data-target="openaiKey">👁</button>
+        </div>
+        <p class="hint">Dapatkan di platform.openai.com — Model: gpt-4o-mini</p>
+      </div>
+      <div class="key-group" id="key-gemini">
+        <label class="field-label">Gemini API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="geminiKey" placeholder="AIza...">
+          <button class="toggle-eye" data-target="geminiKey">👁</button>
+        </div>
+        <p class="hint">Dapatkan di aistudio.google.com — Model: gemini-2.0-flash</p>
+      </div>
+      <div class="key-group" id="key-groq">
+        <label class="field-label">Groq API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="groqKey" placeholder="gsk_...">
+          <button class="toggle-eye" data-target="groqKey">👁</button>
+        </div>
+        <p class="hint">Gratis di console.groq.com — Model: llama-3.3-70b-versatile</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btnSave">Simpan</button>
+      <button class="btn btn-outline" id="btnTest">Test Koneksi</button>
+    </div>
+
+    <div class="alert alert-ok" id="alertOk"></div>
+    <div class="alert alert-err" id="alertErr"></div>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>
